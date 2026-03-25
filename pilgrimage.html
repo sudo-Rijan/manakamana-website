@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manakamana Tours | Divine Pilgrimage Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "surface-container-lowest": "#ffffff",
+          "tertiary-container": "#008376",
+          "surface-variant": "#e3e2e1",
+          "secondary-fixed-dim": "#ffb780",
+          "surface-bright": "#faf9f8",
+          "on-tertiary-fixed": "#00201c",
+          "secondary-fixed": "#ffdcc4",
+          "on-tertiary-container": "#f4fffb",
+          "primary-fixed-dim": "#ffb3b1",
+          "error-container": "#ffdad6",
+          "on-secondary-fixed": "#2f1400",
+          "surface-dim": "#dadad9",
+          "on-secondary-fixed-variant": "#6f3800",
+          "on-secondary": "#ffffff",
+          "secondary-container": "#ffab69",
+          "error": "#ba1a1a",
+          "surface-container": "#eeeeed",
+          "secondary": "#8e4e14",
+          "on-surface-variant": "#5b403f",
+          "surface-container-high": "#e9e8e7",
+          "on-primary-fixed": "#410007",
+          "outline": "#8f6f6e",
+          "tertiary-fixed-dim": "#6fd8c8",
+          "inverse-surface": "#2f3130",
+          "on-error-container": "#93000a",
+          "on-tertiary-fixed-variant": "#005048",
+          "surface": "#faf9f8",
+          "on-error": "#ffffff",
+          "surface-container-highest": "#e3e2e1",
+          "inverse-on-surface": "#f1f0f0",
+          "on-tertiary": "#ffffff",
+          "on-surface": "#1a1c1c",
+          "primary-fixed": "#ffdad8",
+          "surface-container-low": "#f4f3f2",
+          "tertiary-fixed": "#8cf5e4",
+          "tertiary": "#00685d",
+          "primary": "#b7102a",
+          "background": "#faf9f8",
+          "on-secondary-container": "#783d01",
+          "on-primary-fixed-variant": "#92001c",
+          "on-primary-container": "#fffbff",
+          "on-background": "#1a1c1c",
+          "inverse-primary": "#ffb3b1",
+          "on-primary": "#ffffff",
+          "primary-container": "#db313f",
+          "surface-tint": "#bb152c",
+          "outline-variant": "#e4bebc"
+        },
+        fontFamily: {
+          "headline": ["Plus Jakarta Sans"],
+          "body": ["Manrope"],
+          "label": ["Manrope"]
+        },
+        borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body { font-family: 'Manrope', sans-serif; }
+  h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* ── Gallery Modal Styles ── */
+  #gallery-modal {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #gallery-modal.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  #gallery-modal .modal-inner {
+    transform: scale(0.95) translateY(12px);
+    transition: transform 0.35s cubic-bezier(0.34,1.3,0.64,1), opacity 0.3s ease;
+    opacity: 0;
+  }
+  #gallery-modal.open .modal-inner {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  /* Main image fade transition */
+  #modal-main-img {
+    transition: opacity 0.25s ease;
+  }
+  #modal-main-img.fading {
+    opacity: 0;
+  }
+
+  /* Thumbnail hover ring */
+  .thumb-btn.active {
+    ring: 2px;
+    outline: 3px solid #b7102a;
+    outline-offset: 2px;
+  }
+
+  /* Zoom cursor on main image */
+  #modal-main-img-wrap { cursor: zoom-in; }
+  #modal-main-img-wrap.zoomed { cursor: zoom-out; }
+  #modal-main-img-wrap.zoomed #modal-main-img {
+    transform: scale(1.65);
+    cursor: zoom-out;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+  }
+  #modal-main-img {
+    transition: transform 0.35s ease, opacity 0.25s ease;
+  }
+
+  /* Swipe hint fade on mobile */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .anim-fade-up { animation: fadeSlideUp 0.4s ease both; }
+
+  /* Gallery grid hover overlay */
+  .gallery-thumb-overlay {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .gallery-card:hover .gallery-thumb-overlay { opacity: 1; }
+  .gallery-card img { transition: transform 0.5s ease; }
+  .gallery-card:hover img { transform: scale(1.06); }
+</style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/20">
+
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none transition-colors duration-300">
+  <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+    <span class="text-2xl font-bold text-[#E63946] dark:text-[#db313f] font-['Plus_Jakarta_Sans'] tracking-tight">Manakamana Tours</span>
+    <div class="hidden md:flex gap-8 items-center">
+      <a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#E63946] transition-all" href="#">Home</a>
+      <a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#E63946] transition-all" href="#">Vehicles</a>
+      <a class="text-[#E63946] dark:text-[#db313f] font-semibold border-b-2 border-[#E63946] pb-1 transition-all" href="#">Pilgrimage</a>
+      <a class="text-slate-600 dark:text-slate-400 font-medium hover:text-[#E63946] transition-all" href="#">About Us</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-all">account_circle</span>
+      <button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-primary-container active:scale-95 transition-all shadow-lg shadow-primary/20">Book Now</button>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-24 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+  <!-- Hero Section & Gallery -->
+  <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-12">
+    <div class="md:col-span-2 md:row-span-2 relative overflow-hidden rounded-2xl group h-[400px] md:h-full">
+      <img alt="Main Temple" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        src="assets/temple.png"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 to-transparent flex items-end p-8">
+        <div>
+          <span class="bg-primary text-on-primary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3 inline-block">Most Popular</span>
+          <h1 class="text-white text-4xl md:text-5xl font-extrabold tracking-tight">Divine Manakamana Darshan</h1>
+          <p class="text-white/80 mt-2 flex items-center gap-2"><span class="material-symbols-outlined text-sm">location_on</span> Gorkha, Nepal</p>
+        </div>
+      </div>
+    </div>
+    <div class="relative overflow-hidden rounded-2xl group h-[250px]">
+      <img alt="Vehicle Luxury" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        src="assets/hiace.png"/>
+      <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+    </div>
+    <div class="relative overflow-hidden rounded-2xl group h-[250px]">
+      <img alt="Cable Car" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        src="assets/cable-car.png"/>
+    </div>
+    <div class="relative md:col-span-2 overflow-hidden rounded-2xl group h-[200px]">
+      <img alt="Terai Region via BP Highway" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style="object-position: center 60%;"
+        src="assets/bp-highway.png"/>
+      <!-- "View All Photos" button now opens the gallery modal -->
+      <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+        <button onclick="openGallery(0)" class="bg-white/20 backdrop-blur-md text-white border border-white/30 px-6 py-2 rounded-full font-semibold hover:bg-white/30 transition-all">
+          🌿 Explore Terai Route
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+    <!-- Left Column: Details & Itinerary -->
+    <div class="lg:col-span-2 space-y-12">
+      <!-- Trust Badges -->
+      <div class="flex flex-wrap gap-6 items-center py-6 px-8 bg-surface-container-low rounded-3xl">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+          <span class="text-sm font-semibold">Verified Operator</span>
+        </div>
+        <div class="h-4 w-px bg-outline-variant/30 hidden md:block"></div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+          <span class="text-sm font-semibold">4.9/5 Rating</span>
+        </div>
+        <div class="h-4 w-px bg-outline-variant/30 hidden md:block"></div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+          <span class="text-sm font-semibold">10k+ Happy Travelers</span>
+        </div>
+      </div>
+
+      <!-- Terai Route Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-green-700 to-emerald-500 p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-lg">
+        <div class="w-12 h-12 shrink-0 rounded-2xl bg-white/20 flex items-center justify-center">
+          <span class="material-symbols-outlined text-white text-3xl">directions_bus</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span class="bg-white/20 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">New Route</span>
+            <span class="text-white/70 text-xs">Eastern Nepal</span>
+          </div>
+          <h4 class="text-white font-extrabold text-lg leading-snug">Sa Saptakoshi — Terai Region Service</h4>
+          <p class="text-white/80 text-sm mt-1">We now operate private vehicle services from Kathmandu to the <span class="text-white font-semibold">Saptakoshi</span> area in the eastern Terai, travelling via the breathtaking <span class="text-white font-semibold">BP Highway</span> through Sindhuli's hills and valleys.</p>
+          <div class="flex flex-wrap gap-4 mt-3 text-white/80 text-xs">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">distance</span> ~160 km from Kathmandu</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">timer</span> ~4–5 hrs journey</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">route</span> Via BP Highway</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">forest</span> Scenic hill &amp; terai landscape</span>
+          </div>
+        </div>
+        <button onclick="document.querySelector('button.bg-\\[\\#25D366\\]').click()" class="shrink-0 bg-white text-green-700 font-bold px-5 py-2.5 rounded-full text-sm hover:bg-green-50 transition-all active:scale-95 shadow-md whitespace-nowrap">
+          Enquire Now
+        </button>
+      </div>
+
+      <!-- Content Tabs Mock -->
+      <div class="border-b border-outline-variant/20 flex gap-8">
+        <button class="pb-4 border-b-2 border-primary text-primary font-bold">Overview</button>
+        <button class="pb-4 text-on-surface-variant hover:text-on-surface transition-colors">Itinerary</button>
+        <button class="pb-4 text-on-surface-variant hover:text-on-surface transition-colors">Vehicles</button>
+        <button class="pb-4 text-on-surface-variant hover:text-on-surface transition-colors">Reviews</button>
+      </div>
+
+      <!-- Tour Description -->
+      <article class="prose prose-slate max-w-none">
+        <h2 class="text-2xl font-bold text-on-surface mb-4">Journey to the Wishing Goddess</h2>
+        <p class="text-on-surface-variant leading-relaxed text-lg">
+          Experience a seamless spiritual pilgrimage to the sacred Manakamana Temple, or venture further into the lush lowlands of Nepal. Our premium tour packages combine the comfort of private vehicles with breathtaking scenery — from the Trishuli River valley to the vast Terai plains. We also operate the popular <strong>Sa Saptakoshi</strong> route, taking you all the way to the eastern Terai via the scenic <strong>BP Highway</strong> — the shortest road link between Kathmandu and Nepal's southern plains.
+        </p>
+      </article>
+
+      <!-- ── NEW: Photo Gallery Section ── -->
+      <section>
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-xl font-bold flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">photo_library</span>
+            Tour Photo Gallery
+          </h3>
+          <button onclick="openGallery(0)" class="text-primary text-sm font-semibold flex items-center gap-1 hover:underline">
+            View all <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </button>
+        </div>
+
+        <!-- Masonry-style 2×3 grid -->
+        <div class="grid grid-cols-3 gap-3">
+          <!-- Photo 1 – tall, row-span-2 -->
+          <div class="gallery-card row-span-2 relative overflow-hidden rounded-2xl cursor-pointer h-[320px]" onclick="openGallery(0)">
+            <img src="assets/temple.png"
+              alt="Manakamana Temple" class="w-full h-full object-cover"/>
+            <div class="gallery-thumb-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+              <p class="text-white text-xs font-semibold">Manakamana Temple</p>
+            </div>
+          </div>
+          <!-- Photo 2 -->
+          <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer h-[152px]" onclick="openGallery(1)">
+            <img src="assets/hiace.png"
+              alt="Luxury SUV" class="w-full h-full object-cover"/>
+            <div class="gallery-thumb-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+              <p class="text-white text-xs font-semibold">Luxury Transport</p>
+            </div>
+          </div>
+          <!-- Photo 3 -->
+          <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer h-[152px]" onclick="openGallery(2)">
+            <img src="assets/cable-car.png"
+              alt="Cable Car" class="w-full h-full object-cover"/>
+            <div class="gallery-thumb-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+              <p class="text-white text-xs font-semibold">Cable Car Ride</p>
+            </div>
+          </div>
+          <!-- Photo 4 -->
+          <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer h-[152px]" onclick="openGallery(3)">
+            <img src="assets/bp-highway.png"
+              alt="Terai Region via BP Highway" class="w-full h-full object-cover" style="object-position: center 60%;"/>
+            <div class="gallery-thumb-overlay absolute inset-0 bg-black/40 flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+              <p class="text-white text-xs font-semibold">Terai Region · BP Highway</p>
+            </div>
+          </div>
+          <!-- Photo 5 – "view more" card -->
+          <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer h-[152px]" onclick="openGallery(4)">
+            <img src="assets/temple.png"
+              alt="Temple Offerings" class="w-full h-full object-cover opacity-60"/>
+            <div class="absolute inset-0 bg-black/55 flex flex-col items-center justify-center gap-1">
+              <span class="material-symbols-outlined text-white text-3xl">add_photo_alternate</span>
+              <p class="text-white text-sm font-bold">+8 More Photos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ── END Photo Gallery Section ── -->
+
+      <!-- Itinerary Timeline -->
+      <section>
+        <h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">route</span>
+          Your Detailed Itinerary
+        </h3>
+        <div class="space-y-0 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-highest">
+          <div class="relative pl-10 pb-10">
+            <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-primary border-4 border-surface shadow-sm z-10"></div>
+            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+              <span class="text-xs font-bold text-primary-container bg-primary/10 px-3 py-1 rounded-full mb-2 inline-block">06:00 AM</span>
+              <h4 class="text-lg font-bold mb-2">Kathmandu Departure</h4>
+              <p class="text-on-surface-variant text-sm">Pick-up from your hotel/residence in our private Scorpio/Hiace. Early start to avoid morning traffic and catch the best views.</p>
+            </div>
+          </div>
+          <div class="relative pl-10 pb-10">
+            <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-secondary border-4 border-surface shadow-sm z-10"></div>
+            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+              <span class="text-xs font-bold text-on-secondary-container bg-secondary/10 px-3 py-1 rounded-full mb-2 inline-block">09:30 AM</span>
+              <h4 class="text-lg font-bold mb-2">Kurintar Arrival &amp; Breakfast</h4>
+              <p class="text-on-surface-variant text-sm">Scenic riverside stop at Kurintar. Enjoy a fresh organic breakfast overlooking the Trishuli River.</p>
+            </div>
+          </div>
+          <div class="relative pl-10 pb-10">
+            <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-tertiary border-4 border-surface shadow-sm z-10"></div>
+            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+              <span class="text-xs font-bold text-on-tertiary-container bg-tertiary/10 px-3 py-1 rounded-full mb-2 inline-block">10:30 AM</span>
+              <h4 class="text-lg font-bold mb-2">Cable Car &amp; Darshan</h4>
+              <p class="text-on-surface-variant text-sm">A 10-minute breathtaking cable car ride to the hilltop. Guided assistance for Puja and Temple exploration.</p>
+            </div>
+          </div>
+          <div class="relative pl-10">
+            <div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-on-surface-variant border-4 border-surface shadow-sm z-10"></div>
+            <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+              <span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full mb-2 inline-block">05:00 PM</span>
+              <h4 class="text-lg font-bold mb-2">Return to Kathmandu</h4>
+              <p class="text-on-surface-variant text-sm">Relaxing drive back to the city with a quick refreshment break at Mugling. Drop-off at your location.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Included/Excluded -->
+      <section class="grid md:grid-cols-2 gap-8 bg-surface-container-low p-8 rounded-3xl">
+        <div>
+          <h4 class="font-bold text-tertiary mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined">check_circle</span>
+            What's Included
+          </h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-tertiary text-lg">check</span>Private Luxury SUV (Scorpio/Prado)</li>
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-tertiary text-lg">check</span>Professional English/Hindi speaking driver</li>
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-tertiary text-lg">check</span>Fuel, Parking, and Toll Charges</li>
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-tertiary text-lg">check</span>Passenger Insurance</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-error mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined">cancel</span>
+            What's Excluded
+          </h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-error text-lg">close</span>Cable Car Tickets ($20 - $25 approx)</li>
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-error text-lg">close</span>Meals and Personal Expenses</li>
+            <li class="flex items-start gap-3 text-sm text-on-surface-variant"><span class="material-symbols-outlined text-error text-lg">close</span>Tips for Driver/Guides</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Booking Widget -->
+    <div class="lg:col-span-1">
+      <div class="sticky top-28 space-y-6">
+        <div class="bg-surface-container-lowest p-8 rounded-3xl shadow-[0_20px_40px_rgba(26,28,28,0.06)] border border-outline-variant/10">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <p class="text-on-surface-variant text-sm font-medium">Starts from</p>
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-on-surface">NPR 12,500</span>
+                <span class="text-on-surface-variant text-xs">/ Vehicle</span>
+              </div>
+            </div>
+            <div class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-xs font-bold">Best Price</div>
+          </div>
+          <div class="space-y-4 mb-8">
+            <div class="p-4 bg-surface-container-low rounded-xl">
+              <label class="block text-[10px] font-bold uppercase text-on-surface-variant mb-1">Select Travel Date</label>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold">Pick a date</span>
+                <span class="material-symbols-outlined text-primary">calendar_month</span>
+              </div>
+            </div>
+            <div class="p-4 bg-surface-container-low rounded-xl">
+              <label class="block text-[10px] font-bold uppercase text-on-surface-variant mb-1">Travelers</label>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-bold">1 - 7 Persons</span>
+                <span class="material-symbols-outlined text-primary">group</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <button class="w-full bg-primary text-on-primary py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-[0.98]">
+              <span class="material-symbols-outlined">bolt</span>
+              Instant Booking
+            </button>
+            <button class="w-full bg-[#25D366] text-white py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-[0.98]">
+              <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              WhatsApp Enquiry
+            </button>
+          </div>
+          <p class="text-center text-on-surface-variant text-[10px] mt-4">Free cancellation up to 24 hours before trip</p>
+        </div>
+        <div class="bg-tertiary/5 p-6 rounded-3xl border border-tertiary/10">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-tertiary rounded-full flex items-center justify-center text-white">
+              <span class="material-symbols-outlined">support_agent</span>
+            </div>
+            <div>
+              <h5 class="font-bold text-sm">Need Help Booking?</h5>
+              <p class="text-xs text-on-surface-variant">Call our experts 24/7</p>
+              <p class="text-sm font-bold text-tertiary">+977-9851039404</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="w-full mt-20 bg-[#f4f3f2] dark:bg-slate-950 font-['Manrope'] text-sm">
+  <div class="flex flex-col md:flex-row justify-between items-center px-10 py-12 gap-6 max-w-7xl mx-auto">
+    <div class="space-y-2">
+      <span class="text-lg font-bold text-[#E63946]">Manakamana Tours</span>
+      <p class="text-slate-500 dark:text-slate-500">© 2024 Manakamana Tours &amp; Travels. Koteshwor, Kathmandu.</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-8">
+      <a class="text-slate-500 dark:text-slate-500 hover:text-[#E63946] transition-colors" href="tel:9851039404">9851039404</a>
+      <a class="text-slate-500 dark:text-slate-500 hover:text-[#E63946] transition-colors" href="#">Terms of Service</a>
+      <a class="text-slate-500 dark:text-slate-500 hover:text-[#E63946] transition-colors" href="#">Privacy Policy</a>
+      <a class="text-slate-500 dark:text-slate-500 hover:text-[#E63946] transition-colors" href="#">Contact Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Navigation -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg shadow-[0_-4px_20px_rgba(0,0,0,0.05)] flex justify-around items-center pb-safe pt-2">
+  <div class="flex flex-col items-center justify-center text-[#E63946] bg-[#E63946]/10 rounded-2xl px-4 py-2">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+    <span class="text-[10px] font-['Plus_Jakarta_Sans'] font-semibold">Explore</span>
+  </div>
+  <div class="flex flex-col items-center justify-center text-slate-500 px-4 py-2">
+    <span class="material-symbols-outlined">confirmation_number</span>
+    <span class="text-[10px] font-['Plus_Jakarta_Sans'] font-semibold">My Bookings</span>
+  </div>
+  <div class="flex flex-col items-center justify-center text-slate-500 px-4 py-2">
+    <span class="material-symbols-outlined">contact_support</span>
+    <span class="text-[10px] font-['Plus_Jakarta_Sans'] font-semibold">Support</span>
+  </div>
+  <div class="flex flex-col items-center justify-center text-slate-500 px-4 py-2">
+    <span class="material-symbols-outlined">person</span>
+    <span class="text-[10px] font-['Plus_Jakarta_Sans'] font-semibold">Profile</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     PHOTO GALLERY MODAL
+     ═══════════════════════════════════════════════ -->
+<div id="gallery-modal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-label="Photo Gallery">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/85 backdrop-blur-sm" onclick="closeGallery()"></div>
+
+  <!-- Modal inner box -->
+  <div class="modal-inner relative w-full max-w-5xl bg-[#111] rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+
+    <!-- Header bar -->
+    <div class="flex items-center justify-between px-6 py-4 bg-black/40 shrink-0">
+      <div class="flex items-center gap-3">
+        <span class="material-symbols-outlined text-white/60 text-lg">photo_library</span>
+        <span id="modal-title" class="text-white font-semibold text-sm">Manakamana Temple</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="modal-counter" class="text-white/50 text-xs font-medium">1 / 5</span>
+        <!-- Download button -->
+        <button onclick="downloadCurrent()" title="Download" class="p-2 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white">
+          <span class="material-symbols-outlined text-xl">download</span>
+        </button>
+        <!-- Share button -->
+        <button onclick="shareCurrent()" title="Share" class="p-2 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white">
+          <span class="material-symbols-outlined text-xl">share</span>
+        </button>
+        <!-- Close -->
+        <button onclick="closeGallery()" title="Close" class="p-2 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main image area -->
+    <div class="relative flex items-center justify-center bg-black overflow-hidden" style="min-height:300px; flex:1;">
+      <!-- Prev -->
+      <button onclick="prevPhoto()" class="absolute left-3 z-10 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white transition-all hover:scale-110 active:scale-95" aria-label="Previous photo">
+        <span class="material-symbols-outlined text-2xl">chevron_left</span>
+      </button>
+
+      <!-- Image wrapper (click to zoom) -->
+      <div id="modal-main-img-wrap" class="overflow-hidden w-full h-full flex items-center justify-center" onclick="toggleZoom()">
+        <img id="modal-main-img"
+          src=""
+          alt=""
+          class="max-h-[55vh] max-w-full object-contain select-none"
+          draggable="false"/>
+      </div>
+
+      <!-- Next -->
+      <button onclick="nextPhoto()" class="absolute right-3 z-10 p-3 rounded-full bg-black/40 hover:bg-black/70 text-white transition-all hover:scale-110 active:scale-95" aria-label="Next photo">
+        <span class="material-symbols-outlined text-2xl">chevron_right</span>
+      </button>
+
+      <!-- Zoom hint -->
+      <div id="zoom-hint" class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white/70 text-xs px-3 py-1.5 rounded-full pointer-events-none anim-fade-up flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">zoom_in</span> Click to zoom
+      </div>
+    </div>
+
+    <!-- Caption bar -->
+    <div class="shrink-0 px-6 py-3 bg-black/40 flex items-center justify-between gap-4">
+      <div>
+        <p id="modal-caption" class="text-white/80 text-sm font-medium"></p>
+        <p id="modal-subcaption" class="text-white/40 text-xs mt-0.5"></p>
+      </div>
+      <!-- Dot indicator -->
+      <div id="dot-indicators" class="flex items-center gap-2 shrink-0"></div>
+    </div>
+
+    <!-- Thumbnail strip -->
+    <div class="shrink-0 bg-black/60 px-4 py-3">
+      <div id="thumb-strip" class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide" style="scrollbar-width:none;">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Gallery Data ── */
+  const photos = [
+    {
+      src: "assets/temple.png",
+      title: "Manakamana Temple",
+      caption: "The sacred 17th-century shrine of Goddess Bhagwati",
+      sub: "Gorkha, Nepal · 1,302m altitude"
+    },
+    {
+      src: "assets/hiace.png",
+      title: "Luxury Transport",
+      caption: "Premium SUV fleet for a comfortable journey",
+      sub: "Toyota Prado / Mahindra Scorpio"
+    },
+    {
+      src: "assets/cable-car.png",
+      title: "Cable Car Ride",
+      caption: "A 10-minute aerial journey over lush forest valleys",
+      sub: "Manakamana Cable Car · Est. 1998"
+    },
+    {
+      src: "assets/bp-highway.png",
+      title: "Terai Region · Saptakoshi",
+      caption: "Lush flatlands of eastern Nepal's Terai via the scenic BP Highway",
+      sub: "Kathmandu → Saptakoshi · ~160 km via BP Highway"
+    },
+    {
+      src: "assets/temple.png",
+      title: "Temple Courtyard",
+      caption: "Peaceful courtyard and devotee offerings at sunrise",
+      sub: "Darshan open daily 06:00 AM – 07:00 PM"
+    }
+  ];
+
+  let current = 0;
+  let zoomed  = false;
+
+  /* ── DOM refs ── */
+  const modal     = document.getElementById('gallery-modal');
+  const mainImg   = document.getElementById('modal-main-img');
+  const imgWrap   = document.getElementById('modal-main-img-wrap');
+  const titleEl   = document.getElementById('modal-title');
+  const counterEl = document.getElementById('modal-counter');
+  const captionEl = document.getElementById('modal-caption');
+  const subEl     = document.getElementById('modal-subcaption');
+  const thumbStrip= document.getElementById('thumb-strip');
+  const dotsEl    = document.getElementById('dot-indicators');
+  const zoomHint  = document.getElementById('zoom-hint');
+
+  /* ── Build thumbnails & dots once ── */
+  function buildStrip() {
+    thumbStrip.innerHTML = '';
+    dotsEl.innerHTML = '';
+    photos.forEach((p, i) => {
+      // Thumbnail
+      const btn = document.createElement('button');
+      btn.className = `thumb-btn shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${i === current ? 'border-[#E63946] scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
+      btn.setAttribute('aria-label', p.title);
+      btn.innerHTML = `<img src="${p.src}" alt="${p.title}" class="w-full h-full object-cover"/>`;
+      btn.onclick = () => goTo(i);
+      thumbStrip.appendChild(btn);
+      // Dot
+      const dot = document.createElement('button');
+      dot.className = `w-1.5 h-1.5 rounded-full transition-all ${i === current ? 'bg-[#E63946] scale-150' : 'bg-white/30 hover:bg-white/60'}`;
+      dot.onclick = () => goTo(i);
+      dotsEl.appendChild(dot);
+    });
+  }
+
+  /* ── Update active states without rebuilding ── */
+  function refreshStrip() {
+    const thumbBtns = thumbStrip.querySelectorAll('.thumb-btn');
+    const dots = dotsEl.querySelectorAll('button');
+    thumbBtns.forEach((btn, i) => {
+      btn.className = `thumb-btn shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${i === current ? 'border-[#E63946] scale-105' : 'border-transparent opacity-60 hover:opacity-100'}`;
+      if (i === current) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+    dots.forEach((d, i) => {
+      d.className = `w-1.5 h-1.5 rounded-full transition-all ${i === current ? 'bg-[#E63946] scale-150' : 'bg-white/30 hover:bg-white/60'}`;
+    });
+  }
+
+  /* ── Load photo with fade ── */
+  function loadPhoto(idx, direction = 1) {
+    const p = photos[idx];
+    mainImg.classList.add('fading');
+    setTimeout(() => {
+      mainImg.src = p.src;
+      mainImg.alt = p.title;
+      titleEl.textContent = p.title;
+      counterEl.textContent = `${idx + 1} / ${photos.length}`;
+      captionEl.textContent = p.caption;
+      subEl.textContent = p.sub;
+      mainImg.classList.remove('fading');
+    }, 200);
+    // reset zoom
+    if (zoomed) toggleZoom();
+    refreshStrip();
+  }
+
+  /* ── Navigation ── */
+  function goTo(idx) {
+    const dir = idx > current ? 1 : -1;
+    current = (idx + photos.length) % photos.length;
+    loadPhoto(current, dir);
+  }
+  function nextPhoto() { goTo(current + 1); }
+  function prevPhoto() { goTo(current - 1); }
+
+  /* ── Open / Close ── */
+  function openGallery(idx) {
+    current = idx ?? 0;
+    buildStrip();
+    loadPhoto(current);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // hide zoom hint after 3 s
+    zoomHint.style.opacity = '1';
+    setTimeout(() => { zoomHint.style.opacity = '0'; zoomHint.style.transition = 'opacity 0.6s'; }, 3000);
+  }
+
+  function closeGallery() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (zoomed) toggleZoom();
+  }
+
+  /* ── Zoom ── */
+  function toggleZoom() {
+    zoomed = !zoomed;
+    imgWrap.classList.toggle('zoomed', zoomed);
+  }
+
+  /* ── Download ── */
+  function downloadCurrent() {
+    const a = document.createElement('a');
+    a.href = photos[current].src;
+    a.download = photos[current].title.replace(/\s+/g, '_') + '.jpg';
+    a.target = '_blank';
+    a.click();
+  }
+
+  /* ── Share ── */
+  function shareCurrent() {
+    if (navigator.share) {
+      navigator.share({ title: photos[current].title, url: photos[current].src }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(photos[current].src).then(() => {
+        const btn = document.querySelector('[onclick="shareCurrent()"]');
+        btn.querySelector('.material-symbols-outlined').textContent = 'check';
+        setTimeout(() => { btn.querySelector('.material-symbols-outlined').textContent = 'share'; }, 1500);
+      });
+    }
+  }
+
+  /* ── Keyboard navigation ── */
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') nextPhoto();
+    if (e.key === 'ArrowLeft')  prevPhoto();
+    if (e.key === 'Escape')     closeGallery();
+    if (e.key === 'z' || e.key === 'Z') toggleZoom();
+  });
+
+  /* ── Swipe support (touch) ── */
+  let touchStartX = 0;
+  modal.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  modal.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) { dx < 0 ? nextPhoto() : prevPhoto(); }
+  }, { passive: true });
+</script>
+
+</body></html>
